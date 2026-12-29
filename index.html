@@ -38,14 +38,9 @@ a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
 
 /* Header */
-header { padding: 72px 0 56px; }
-.logo { display: block; height: 22px; width: auto; opacity: .95; }
-h1 {
-  margin: 40px 0 0; max-width: 20ch;
-  font: 700 clamp(36px, 5vw, 56px)/1.04 "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -.02em;
-}
-.lede { margin: 16px 0 0; max-width: 46ch; color: var(--text-2); font-size: 16px; }
+header { display: flex; align-items: center; gap: 14px; padding: 40px 0 40px; }
+.logo { display: block; height: 18px; width: auto; opacity: .95; }
+.header-label { padding-left: 14px; border-left: 1px solid var(--line-strong); color: var(--text-2); font-size: 14px; line-height: 18px; }
 
 /* Sections */
 section { padding: 8px 0 56px; }
@@ -105,8 +100,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 20px; }
-  header { padding: 48px 0 40px; }
-  h1 { margin-top: 32px; }
+  header { padding: 28px 0 28px; }
   .grid, .grid.four { grid-template-columns: 1fr; gap: 32px; }
   .section-head { flex-direction: column; gap: 4px; }
 }
@@ -117,14 +111,13 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
 <div class="wrap">
   <header>
     <img class="logo" src="index-assets/wordmark.svg" alt="Klippin">
-    <h1>Design work, in one place</h1>
-    <p class="lede">Landings, the client dashboard, kits and their earlier versions, as design previews.</p>
+    <span class="header-label">Index</span>
   </header>
 
   <section aria-labelledby="new">
     <div class="section-head">
       <h2 class="eyebrow" id="new"><span class="live-dot" aria-hidden="true"></span>New</h2>
-      <span class="eyebrow-note">Reworked in December 2026</span>
+      <span class="eyebrow-note">December 2026</span>
     </div>
     <div class="grid">
       <a class="card" href="clipper-landing/">
@@ -148,7 +141,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Client dashboard <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">Campaigns, clips and billing. Sample data.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 Dec 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div></dl>
         </div>
       </a>
     </div>
@@ -165,7 +158,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Blog <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">Guides and news for clippers.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-20">20 Nov 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="presentation/">
@@ -181,7 +174,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Brand guidelines <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">Logo, colour, type and both systems.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="brand/asset_index.html">
@@ -189,7 +182,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Brand resources <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">Logos, recipes, app tiles, icons, avatars.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
         </div>
       </a>
     </div>
@@ -206,7 +199,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Clipper landing · Nov <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">Local copy of the develop site.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-20">20 Nov 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="client/presentation/assets/lp/updated.html">
@@ -214,7 +207,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Clipper landing · Oct <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">First rebuild from the app kit.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-26">26 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-26">26 Oct 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="client/presentation/assets/lp/client/updated.html">
@@ -222,17 +215,9 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Client landing · Oct <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">First target version.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
         </div>
       </a>
-      <div class="card static">
-        <div class="thumb empty"><span>Not published</span></div>
-        <div class="meta">
-          <div class="title">Client dashboard · first look </div>
-          <p class="desc">First layout from the client's spec.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div></dl>
-        </div>
-      </div>
     </div>
   </section>
 
