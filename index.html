@@ -1,11 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Klippin</title>
-  <script>location.replace('clipper-landing/' + location.search + location.hash)</script>
-  <meta http-equiv="refresh" content="0; url=clipper-landing/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Klippin · Index</title>
+<link rel="icon" href="index-assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="index-assets/favicon-32.png" sizes="32x32">
+<link rel="preload" href="index-assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Inter"; src: url("index-assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("index-assets/fonts/space-grotesk-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #0B0B0C;
+  --surface: #111113;
+  --line: rgba(255,255,255,.07);
+  --line-strong: rgba(255,255,255,.18);
+  --text: #F7F7F5;
+  --text-2: #A3A3A8;
+  --text-3: #85858B;
+  --brand: linear-gradient(90deg, #FF6839, #FF5346);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0; color: var(--text);
+  font: 400 15px/1.55 "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(60rem 28rem at 50% -14rem, rgba(255,104,57,.07), transparent 70%),
+    var(--bg);
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+/* Header */
+header { padding: 72px 0 56px; }
+.logo { display: block; height: 22px; width: auto; opacity: .95; }
+h1 {
+  margin: 40px 0 0; max-width: 20ch;
+  font: 700 clamp(36px, 5vw, 56px)/1.04 "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -.02em;
+}
+.lede { margin: 16px 0 0; max-width: 46ch; color: var(--text-2); font-size: 16px; }
+
+/* Sections */
+section { padding: 8px 0 56px; }
+.section-head {
+  display: flex; align-items: baseline; gap: 16px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text);
+}
+.eyebrow-note { font-size: 13px; color: var(--text-3); }
+.live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); margin-right: 10px; vertical-align: 2px; }
+
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+/* Card */
+.card { display: flex; flex-direction: column; gap: 14px; outline: none; }
+.thumb {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 32px -18px rgba(0,0,0,.9);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.thumb img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .25s ease;
+  opacity: .92;
+}
+.thumb.empty { display: grid; place-items: center; color: var(--text-3); font-size: 13px; }
+.card:hover .thumb, .card:focus-visible .thumb { border-color: var(--line-strong); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -16px rgba(0,0,0,1); }
+.card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.03); opacity: 1; }
+.card:active .thumb { transform: scale(.99); }
+
+.meta { display: flex; flex-direction: column; gap: 4px; padding: 0 2px; }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+.arrow { flex: none; width: 16px; height: 16px; color: var(--text-3); transition: color .2s ease, transform .2s ease; }
+.card:hover .arrow, .card:focus-visible .arrow { color: var(--text); transform: translate(2px, -2px); }
+.desc { margin: 0; color: var(--text-2); font-size: 14px; }
+.dates { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.dates dt { display: inline; }
+.dates dd { display: inline; margin: 0 0 0 4px; color: var(--text-2); }
+
+.grid.four .title { font-size: 15px; }
+.grid.four .desc { font-size: 13px; }
+
+footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 1000px) {
+  .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  header { padding: 48px 0 40px; }
+  h1 { margin-top: 32px; }
+  .grid, .grid.four { grid-template-columns: 1fr; gap: 32px; }
+  .section-head { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
-<body><a href="clipper-landing/">Klippin</a></body>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="index-assets/wordmark.svg" alt="Klippin">
+    <h1>Design work, in one place</h1>
+    <p class="lede">Landings, the client dashboard and the earlier kits, as design previews.</p>
+  </header>
+
+  <section aria-labelledby="now">
+    <div class="section-head">
+      <h2 class="eyebrow" id="now"><span class="live-dot" aria-hidden="true"></span>Current</h2>
+      <span class="eyebrow-note">December 2026</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="clipper-landing/">
+        <div class="thumb"><img src="index-assets/thumbs/clipper-landing.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Clipper landing <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">For clippers: join campaigns, post clips, get paid.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-22">22 Dec 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="client-landing/">
+        <div class="thumb"><img src="index-assets/thumbs/client-landing.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Client landing <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">For brands that pay to promote their content.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 Dec 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="client-dashboard/">
+        <div class="thumb"><img src="index-assets/thumbs/client-dashboard.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Client dashboard <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">Campaigns, clips and billing. Sample data.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 Dec 2026</time></dd></div></dl>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="archive">
+    <div class="section-head">
+      <h2 class="eyebrow" id="archive">Archive</h2>
+      <span class="eyebrow-note">October to November 2026, kept as published</span>
+    </div>
+    <div class="grid four">
+      <a class="card" href="develop/blog.html">
+        <div class="thumb"><img src="index-assets/thumbs/blog.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Blog <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">Guides and news for clippers.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-20">20 Nov 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="presentation/">
+        <div class="thumb"><img src="index-assets/thumbs/clipper-app.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Clipper app <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">UI kit, rules and 184 screens.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-26">26 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-30">30 Oct 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="brand/">
+        <div class="thumb"><img src="index-assets/thumbs/brand.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Brand guidelines <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">Logo, colour, type and both systems.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="brand/asset_index.html">
+        <div class="thumb"><img src="index-assets/thumbs/resources.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Brand resources <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">Logos, recipes, app tiles, icons, avatars.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Klippin · design previews</span>
+    <span>Not indexed by search engines</span>
+  </footer>
+</div>
+</body>
 </html>
