@@ -1,0 +1,196 @@
+/* Klippin client dashboard: design tokens. The only file with raw colours and radii.
+
+   1. Primitives are the palette. Each raw colour appears once. Nothing outside this file uses them.
+   2. Roles say what a colour or shape MEANS. One role per meaning, and the page uses only these.
+      Two roles may share a palette colour today; they are still two decisions and can move apart.
+   Before adding a role, look for one that already says it. `python3 check-tokens.py` fails on raw values,
+   on palette colours used directly, and on roles that are missing or unused.
+
+   Based on the shared Klippin tokens v2.1.0 (Client). The Clipper and landing values that this page never used were
+   taken out on 29 Dec 2026. The roles below are not in the shared tokens.json yet. */
+
+:root {
+  /* ── Palette ── */
+  --primitive-white: #FFFFFF;
+  --primitive-black: #000000;
+  --primitive-shade-30: #0000004D;
+  --primitive-shade-50: #00000080;
+
+  --primitive-royal-deep: #3351A7;
+  --primitive-royal: #3C5FBE;
+  --primitive-royal-24: #3C5FBE3D;
+  --primitive-royal-45: #3C5FBE73;
+  --primitive-cornflower: #87A8ED;
+  --primitive-cornflower-15: #87A8ED26;
+  --primitive-cornflower-45: #87A8ED73;
+  --primitive-sky: #45B5FF;
+  --primitive-sky-15: #45B5FF26;
+  --primitive-lavender: #A3A9F5;
+  --primitive-ice: #BFD3FA;
+  --primitive-ice-10: #BFD3FA1A;
+  --primitive-frost: #D3E0FF;
+  --primitive-frost-17: #D3E0FF2B;
+  --primitive-frost-24: #D3E0FF3D;
+  --primitive-mist-3: #A0BCE608;
+  --primitive-mist-8: #A0BCE614;
+  --primitive-mist-16: #A0BCE629;
+  --primitive-pearl: #ECEFF2;
+  --primitive-pearl-blue: #BCD7FF;
+  --primitive-rose: #FF8A9B;
+  --primitive-rose-15: #FF8A9B26;
+
+  --primitive-grey-300: #B4C0CC;
+  --primitive-grey-500: #8995A5;
+  --primitive-grey-600: #55617B;
+  --primitive-grey-700: #3E4559;
+  --primitive-grey-800: #141A2E;
+
+  --primitive-navy-500: #3C5085;
+  --primitive-navy-600: #293A6B;
+  --primitive-navy-700: #1A2442;
+  --primitive-navy-720: #0F1E50;
+  --primitive-navy-740: #0C1A47;
+  --primitive-navy-760: #0A1536;
+  --primitive-navy-770: #09163D;
+  --primitive-navy-780: #0B1533;
+  --primitive-navy-800: #081335;
+  --primitive-navy-900: #050C1F;
+  --primitive-navy-950: #030921;
+  --primitive-navy-950-10: #0309211A;
+  --primitive-ink-0: #01061900;
+  --primitive-ink-50: #01061980;
+  --primitive-ink-78: #010619C7;
+}
+
+[data-system="client"] {
+  /* ── Depth ── from the deepest level up */
+  --color-page: var(--primitive-navy-950); /* The page itself: the deepest level. */
+  --color-page-light: var(--primitive-navy-770); /* The lit corner of the page. */
+  --surface-page: radial-gradient(1200px 820px at 240px 0, var(--color-page-light) 0%, var(--color-page) 100%);
+  --surface-page-fade: linear-gradient(var(--color-page) calc(100% - 64px), color-mix(in srgb, var(--color-page) 86%, transparent) calc(100% - 50px), color-mix(in srgb, var(--color-page) 50%, transparent) calc(100% - 31px), color-mix(in srgb, var(--color-page) 16%, transparent) calc(100% - 14px), transparent); /* The page dissolving over what scrolls under the filters. */
+  --color-card-top: var(--primitive-navy-800);
+  --color-card-bottom: var(--primitive-navy-900);
+  --surface-card: linear-gradient(180deg, var(--color-card-top) 0%, var(--color-card-bottom) 100%); /* Every card. */
+  --surface-card-lead: radial-gradient(ellipse at 0% 0%, var(--primitive-royal-24), transparent 90%), linear-gradient(160deg, var(--color-card-top), var(--color-card-bottom)); /* The one card a page starts with. */
+  --surface-card-fade: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--color-card-bottom) 64%, transparent) 58%, var(--color-card-bottom) 97%); /* A list going on under the card's edge. */
+  --surface-inset: linear-gradient(145deg, var(--primitive-mist-8), var(--primitive-mist-3)); /* A box inside a card or the side panel. */
+  --color-panel-top: var(--primitive-navy-720);
+  --color-panel-bottom: var(--primitive-navy-760);
+  --surface-panel: linear-gradient(180deg, var(--color-panel-top) 0%, var(--color-panel-bottom) 100%); /* Navigation: the side panel, the phone's bottom bar. */
+  --color-panel-raised: var(--primitive-navy-600); /* On the panel: the factory row, labels grown out of icons. Solid, because they reach over the page. */
+  --color-panel-raised-hover: var(--primitive-navy-500);
+  --color-panel-button: var(--primitive-royal-deep); /* Opens and closes the panel. */
+  --color-panel-button-hover: var(--primitive-royal);
+  --color-overlay: var(--primitive-navy-780); /* Whatever opens on top: menus, calendar, notes, tooltips. */
+  --color-backdrop: var(--primitive-ink-78); /* The page behind a drawer. */
+  --elevation-overlay: 0 16px 40px var(--primitive-shade-50), 0 2px 6px var(--primitive-shade-30); /* The one shadow. Goes with everything that floats. */
+
+  /* ── Fills ── */
+  --color-bg-tint: var(--primitive-mist-8); /* Not pressable: tags, icon discs, picture placeholders. */
+  --color-bg-hover: var(--primitive-mist-8); /* Pointing at a row or a link. */
+  --color-bg-hover-strong: var(--primitive-mist-16); /* Pointing at something inside an overlay, or that already has a fill. */
+  --color-bg-field: var(--color-page); /* Inside of filters and search. */
+  --color-bg-control: var(--primitive-frost-17); /* Grey buttons. */
+  --color-bg-control-hover: var(--primitive-frost-24);
+  --color-bg-segment: var(--primitive-frost-17); /* The chosen side of a switcher (Per day, Grid, 30 days). */
+  --color-bg-skeleton: var(--primitive-mist-16); /* Loading. */
+  --color-switch-off: var(--primitive-grey-600);
+  --color-knob: var(--primitive-white);
+
+  /* ── Lines ── */
+  --color-border-default: var(--primitive-navy-700); /* Dividers, boxes in a card, overlays. */
+  --color-border-row: color-mix(in srgb, var(--color-border-default) 62%, transparent); /* Between table rows. */
+  --color-rim-top: var(--primitive-grey-700);
+  --color-rim-bottom: var(--primitive-grey-800);
+  --gradient-rim: linear-gradient(180deg, var(--color-rim-top) 0%, var(--color-rim-bottom) 100%); /* Outline of cards, the panel and filters: lit from above. */
+  --color-border-panel: var(--primitive-cornflower-15); /* Lines inside the side panel. */
+  --color-border-control: var(--primitive-frost-24); /* Grey buttons, and today in the calendar. */
+  --color-border-field: var(--primitive-grey-500); /* An empty checkbox. */
+  --color-scrollbar: var(--primitive-frost-24);
+  --color-scrollbar-hover: var(--primitive-grey-500);
+
+  /* ── Text ── */
+  --color-text-primary: var(--primitive-white); /* Titles, values. */
+  --color-text-secondary: var(--primitive-grey-300); /* Labels, supporting text, icons beside them. */
+  --color-text-tertiary: var(--primitive-grey-500); /* Quietest: axes, hints. */
+  --color-text-disabled: var(--primitive-grey-600);
+  --color-text-on-light: var(--primitive-navy-950); /* Dark text on any light fill. */
+  --color-text-on-primary-button: var(--primitive-black);
+  --color-bg-inverse: var(--primitive-white); /* White labels that must be seen first: toast, "Now", the marker on the deal bar. */
+  --color-bg-inverse-hover: var(--primitive-navy-950-10);
+
+  /* ── Doing ── */
+  --gradient-brand-primary: linear-gradient(180deg, var(--color-button-top) 0%, var(--color-button-bottom) 100%); /* The one main button of a page. */
+  --color-button-top: var(--primitive-white);
+  --color-button-bottom: var(--primitive-cornflower);
+  --color-link: var(--primitive-cornflower); /* Words you can press. */
+  --color-focus: var(--primitive-sky); /* Keyboard focus, and the field you are in. */
+  --color-selected: var(--primitive-cornflower); /* What the client has switched on: filters, checkboxes, switches, chosen days, the sorted column. */
+  --color-selected-subtle: var(--primitive-cornflower-15);
+  --surface-selected: linear-gradient(100deg, var(--primitive-royal) 0%, var(--primitive-royal-deep) 100%); /* The page you are on, in the menu. */
+
+  /* ── Telling ── always with a word, an icon or an arrow as well */
+  --color-ongoing: var(--primitive-sky); /* Running now: the active deal, its days, its price. */
+  --color-ongoing-subtle: var(--primitive-sky-15);
+  --color-upcoming: var(--primitive-ice);
+  --color-upcoming-subtle: var(--primitive-ice-10);
+  --color-rise: var(--primitive-sky); /* Up, or above the average. */
+  --color-rise-subtle: var(--primitive-sky-15);
+  --color-fall: var(--primitive-rose);
+  --color-fall-subtle: var(--primitive-rose-15);
+  --color-danger: var(--primitive-rose); /* Log out, errors. */
+  --color-live: var(--primitive-cornflower); /* The Live dot, as on the Client landing. */
+  --color-live-glow: var(--primitive-sky);
+  --color-accent: var(--primitive-cornflower); /* Decoration only: icons beside a title. Says nothing, so never on words or figures. */
+
+  /* ── Counting ── */
+  --color-series-views: var(--primitive-sky); /* Views, wherever views and clips stand side by side. */
+  --color-series-clips: var(--primitive-lavender); /* Clips posted, in the same places. */
+  --color-data-start: var(--primitive-royal); /* A line over time, first day to today. */
+  --color-data-mid: var(--primitive-cornflower);
+  --color-data-end: var(--primitive-sky);
+  --color-data-point: var(--primitive-white); /* The dot on a line: a peak, or the day you point at. */
+  --gradient-data: linear-gradient(90deg, var(--color-data-start) 0%, var(--color-data-mid) 100%); /* The full part of every meter and share bar. */
+  --color-track: var(--primitive-mist-16); /* The empty part. */
+  --color-tier-1: var(--primitive-royal); /* Prices of a deal, in order. Lighter as the price steps down. */
+  --color-tier-2: var(--primitive-cornflower);
+  --color-tier-3: var(--primitive-frost);
+  --color-tier-free: var(--primitive-grey-500); /* Views that are not charged. */
+  --color-tier-rest: var(--primitive-navy-740); /* Under the part of a tier that is still to come. */
+  --color-rank-top: var(--primitive-frost); /* Places 1 to 3. */
+
+  /* ── On pictures ── */
+  --color-media-text: var(--primitive-white);
+  --color-media-icon: var(--primitive-frost);
+  --color-media-label: var(--primitive-ink-78); /* Behind a label or icon on a picture. */
+  --color-media-border: var(--primitive-frost-17);
+  --surface-media-shade: linear-gradient(var(--primitive-ink-50), var(--primitive-ink-0) 30%, var(--primitive-ink-0) 62%, var(--primitive-ink-78)); /* Darkens top and bottom, where text stands. */
+  --elevation-media-icon: drop-shadow(0 1px 3px var(--primitive-ink-78));
+
+  /* ── Brand marks ── */
+  --color-logo-top: var(--primitive-pearl);
+  --color-logo-bottom: var(--primitive-pearl-blue);
+  --color-logo-play: var(--primitive-royal);
+  --surface-avatar: radial-gradient(ellipse at 50% 60%, var(--primitive-royal-45), transparent 90%), var(--color-page);
+  --gradient-avatar-letter: linear-gradient(145deg, var(--primitive-cornflower) 25%, var(--primitive-pearl) 75%);
+  --color-avatar-line: var(--primitive-cornflower-45);
+
+  /* ── Shape ── roundness says what a thing is */
+  --radius-button: 999px; /* Pill: you can press it. */
+  --radius-tag: 999px; /* Small pill, 24px or lower: a label, not a button. */
+  --radius-meter: 999px; /* Ends of bars that show an amount. */
+  --radius-column: 4px; /* Columns of a chart. */
+  --radius-circle: 50%; /* Holds one icon, a face or a dot. */
+  --radius-sheet: 18px; /* The side panel. */
+  --radius-card: 20px; /* Holds content: cards, menus, drawers' boxes, clip pictures. */
+  --radius-inner: 12px; /* Inside a card: boxes, rows, small pictures, notes. */
+  --radius-menu-item: calc(var(--radius-card) - 6px); /* Follows the menu's corner, 6px further in. */
+  --radius-check: 6px; /* Checkbox. */
+  --radius-factory: 28px; /* The factory box: the top follows the 56px row in it. */
+  --radius-tabs: 26px; /* The phone's bottom bar. */
+  --radius-tab: calc(var(--radius-tabs) - 6px); /* A page in that bar. */
+
+  /* ── Type ── */
+  --font-display: "Overpass", system-ui, sans-serif; /* Titles and figures. */
+  --font-body: "Manrope", system-ui, sans-serif; /* Everything else. */
+}

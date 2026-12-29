@@ -1,0 +1,30 @@
+/* Review tools only: the handle on the right edge, with the version switch and the button of the colour panel. Not part of the design,
+   so it keeps its own colours. Remove for handoff with tweak.js, compare.js and original/. */
+html body #twBar:not([hidden]){position:fixed;z-index:50;inset:50% 0 auto auto;transform:translateY(-50%);display:flex;align-items:center;gap:0;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:500 13px/1.3 var(--font-body)}
+html body #twBar #toolsTab{position:relative;display:grid;place-items:center;width:13px;height:48px;padding:0;border:1px solid #ffffff26;border-right:0;border-radius:8px 0 0 8px;background:#1a2542;color:#aebbd6;opacity:.6;transition:opacity .15s}
+html body #twBar #toolsTab::before{content:"";position:absolute;inset:-8px 0 -8px -8px}
+html body #twBar #toolsTab:is(:hover,:focus-visible,[aria-expanded=true]){opacity:1;color:#fff}
+#twBar #toolsTab svg{width:10px;height:10px;fill:currentColor;transition:transform .2s}
+#twBar #toolsTab[aria-expanded=true] svg{transform:rotate(180deg)}
+#twBar .tools:not([hidden]){display:grid;gap:6px;margin-right:8px;padding:6px;border:1px solid #ffffff26;border-radius:16px;background:#121b33;box-shadow:0 12px 32px #000a}
+#twBar .cmp{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:12px;background:#0a1124}
+html body #twBar .tools button{height:32px;padding:0 14px;justify-content:center;border-radius:10px;background:none;color:#c5cfe3;font-weight:600;white-space:nowrap}
+html body #twBar .tools button:hover{color:#fff}
+html body #twBar .cmp button[aria-pressed=true]{background:#345ab5;color:#fff}
+html body #twBar #twOpen{background:#ffffff12}
+html body #twBar #twOpen:hover{background:#ffffff20}
+html.cmp-on #twOpen{display:none}
+.cmp-page{position:fixed;z-index:45;inset:0;width:100%;height:100%;border:0;background:#030921;opacity:0}
+.cmp-page.up{opacity:1}
+html.cmp-on{overflow:hidden}
+/* The page needs no room for the tools. On phones the open colour panel covers the lower half, so there it does. */
+html:not(.tw-on) body{padding-bottom:0}
+@media(min-width:701px){html.tw-on body{padding-bottom:0}}
+
+/* Page gradients the colour panel can try. The page uses --surface-page. */
+[data-system="client"] {
+  --sheet-flat: linear-gradient(var(--color-page) 0 0);
+  --sheet-angled: linear-gradient(155deg, var(--color-page-light) 0, var(--color-page) 760px);
+  --sheet-corner: radial-gradient(1200px 820px at 240px 0, var(--color-page-light) 0%, var(--color-page) 100%);
+  --sheet-top: radial-gradient(75% 720px at 50% 0, var(--color-page-light) 0%, var(--color-page) 100%);
+}
