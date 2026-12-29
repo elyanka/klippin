@@ -79,7 +79,9 @@ section { padding: 8px 0 56px; }
 .thumb.empty { display: grid; place-items: center; color: var(--text-3); font-size: 13px; }
 .card:hover .thumb, .card:focus-visible .thumb { border-color: var(--line-strong); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -16px rgba(0,0,0,1); }
 .card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.03); opacity: 1; }
-.card:active .thumb { transform: scale(.99); }
+.card.static { cursor: default; }
+.card.static:hover .thumb { border-color: var(--line); }
+.card:not(.static):active .thumb { transform: scale(.99); }
 
 .meta { display: flex; flex-direction: column; gap: 4px; padding: 0 2px; }
 .title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
@@ -116,13 +118,13 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
   <header>
     <img class="logo" src="index-assets/wordmark.svg" alt="Klippin">
     <h1>Design work, in one place</h1>
-    <p class="lede">Landings, the client dashboard and the earlier kits, as design previews.</p>
+    <p class="lede">Landings, the client dashboard, kits and their earlier versions, as design previews.</p>
   </header>
 
-  <section aria-labelledby="now">
+  <section aria-labelledby="new">
     <div class="section-head">
-      <h2 class="eyebrow" id="now"><span class="live-dot" aria-hidden="true"></span>Current</h2>
-      <span class="eyebrow-note">December 2026</span>
+      <h2 class="eyebrow" id="new"><span class="live-dot" aria-hidden="true"></span>New</h2>
+      <span class="eyebrow-note">Reworked in December 2026</span>
     </div>
     <div class="grid">
       <a class="card" href="clipper-landing/">
@@ -130,7 +132,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Clipper landing <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">For clippers: join campaigns, post clips, get paid.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-22">22 Dec 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-26">26 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-22">22 Dec 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="client-landing/">
@@ -138,7 +140,7 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
         <div class="meta">
           <div class="title">Client landing <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
           <p class="desc">For brands that pay to promote their content.</p>
-          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 Dec 2026</time></dd></div></dl>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 Dec 2026</time></dd></div></dl>
         </div>
       </a>
       <a class="card" href="client-dashboard/">
@@ -152,10 +154,10 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
     </div>
   </section>
 
-  <section aria-labelledby="archive">
+  <section aria-labelledby="current">
     <div class="section-head">
-      <h2 class="eyebrow" id="archive">Archive</h2>
-      <span class="eyebrow-note">October to November 2026, kept as published</span>
+      <h2 class="eyebrow" id="current">Current</h2>
+      <span class="eyebrow-note">Latest versions, not changed since</span>
     </div>
     <div class="grid four">
       <a class="card" href="develop/blog.html">
@@ -190,6 +192,47 @@ footer { padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--t
           <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="archive">
+    <div class="section-head">
+      <h2 class="eyebrow" id="archive">Archive</h2>
+      <span class="eyebrow-note">Earlier versions, replaced since</span>
+    </div>
+    <div class="grid four">
+      <a class="card" href="develop/">
+        <div class="thumb"><img src="index-assets/thumbs/arch-clipper-nov.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Clipper landing · Nov <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">Local copy of the develop site.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-11-19">19 Nov 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-20">20 Nov 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="client/presentation/assets/lp/updated.html">
+        <div class="thumb"><img src="index-assets/thumbs/arch-clipper-oct.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Clipper landing · Oct <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">First rebuild from the app kit.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-26">26 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <a class="card" href="client/presentation/assets/lp/client/updated.html">
+        <div class="thumb"><img src="index-assets/thumbs/arch-client-oct.webp" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="meta">
+          <div class="title">Client landing · Oct <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></div>
+          <p class="desc">First target version.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-10-27">27 Oct 2026</time></dd></div></dl>
+        </div>
+      </a>
+      <div class="card static">
+        <div class="thumb empty"><span>Not published</span></div>
+        <div class="meta">
+          <div class="title">Client dashboard · first look </div>
+          <p class="desc">First layout from the client's spec.</p>
+          <dl class="dates"><div><dt>Created</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd></div></dl>
+        </div>
+      </div>
     </div>
   </section>
 
